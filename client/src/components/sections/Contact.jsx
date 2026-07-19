@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
 import { FaGraduationCap, FaLinkedin, FaGithub } from "react-icons/fa";
 
@@ -64,28 +65,27 @@ export default function Contact() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      await emailjs.send(
+        "service_8b2rkd2",
+        "template_e9g8827",
+        {
+          name: formData.name,
+          email: formData.email,
+          title: formData.subject,
+          message: formData.message,
+          time: new Date().toLocaleString(),
         },
-        body: JSON.stringify(formData),
+        "YSDV3Gf4bUN91PXoB"
+      );
+
+      alert("Message sent successfully!");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
       });
-
-      const data = await response.json();
-
-      if (data.success) {
-        alert("Message sent successfully!");
-
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-      } else {
-        alert(data.message);
-      }
     } catch (error) {
       console.error(error);
       alert("Failed to send message.");
@@ -181,7 +181,7 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="Your Name"
               required
-              className="w-full bg-slate-800 border border-slate-700rounded-lg p-3 outline-none focus:border-cyan-400"
+              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400"
             />
 
             <input
@@ -191,7 +191,7 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="Your Email"
               required
-              className="w-full bg-slate-800 border border-slate-700rounded-lg p-3 outline-none focus:border-cyan-400"
+              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400"
             />
 
             <input
@@ -201,7 +201,7 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="Subject"
               required
-              className="w-full bg-slate-800 border border-slate-700rounded-lg p-3 outline-none focus:border-cyan-400"
+              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400"
             />
 
             <textarea
@@ -211,7 +211,7 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="Write your message..."
               required
-              className="w-full bg-slate-800 border border-slate-700rounded-lg p-3 outline-none focus:border-cyan-400 resize-none"
+              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400 resize-none"
             />
 
             <button
