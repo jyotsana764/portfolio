@@ -75,7 +75,7 @@ export default function Contact() {
     message: formData.message,
     time: new Date().toLocaleString(),
   },
-  "7oa-1IseAJeP17n4z"
+  "fkXS7W7lXXRDWn71S"
 );
 
     console.log("EmailJS Success:", response);
