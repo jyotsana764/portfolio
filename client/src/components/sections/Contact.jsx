@@ -60,40 +60,48 @@ export default function Contact() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    setLoading(true);
+  setLoading(true);
 
-    try {
-      await emailjs.send(
-        "service_8b2rkd2",
-        "template_e9g8827",
-        {
-          name: formData.name,
-          email: formData.email,
-          title: formData.subject,
-          message: formData.message,
-          time: new Date().toLocaleString(),
-        },
-        "YSDV3Gf4bUN91PXoB"
-      );
+  try {
+    const response = await emailjs.send(
+      "service_8b2rkd2",
+      "template_e9g8827",
+      {
+        name: formData.name,
+        email: formData.email,
+        title: formData.subject,
+        message: formData.message,
+        time: new Date().toLocaleString(),
+      },
+      "YSDV3Gf4bUN91PXoB"
+    );
 
-      alert("Message sent successfully!");
+    console.log("EmailJS Success:", response);
 
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error(error);
-      alert("Failed to send message.");
-    }
+    alert("✅ Message sent successfully!");
 
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
+  } catch (error) {
+    console.error("EmailJS Error:", error);
+
+    alert(
+      `❌ Failed to send message.
+
+Status: ${error?.status || "Unknown"}
+
+Message: ${error?.text || error?.message || "Unknown Error"}`
+    );
+  } finally {
     setLoading(false);
-  };
-
+  }
+};
   return (
     <section id="contact" className="py-24 px-6 bg-[#0f172a] text-white">
       <div className="max-w-7xl mx-auto">
