@@ -66,21 +66,21 @@ export default function Contact() {
 
   try {
     const response = await emailjs.send(
-      "service_8b2rkd2",
-      "template_e9g8827",
-      {
-        name: formData.name,
-        email: formData.email,
-        title: formData.subject,
-        message: formData.message,
-        time: new Date().toLocaleString(),
-      },
-      "YSDV3Gf4bUN91PXoB"
-    );
+  "service_rdayjnr",
+  "template_htuzb0p",
+  {
+    name: formData.name,
+    email: formData.email,
+    title: formData.subject,
+    message: formData.message,
+    time: new Date().toLocaleString(),
+  },
+  "7oa-1IseAJeP17n4z"
+);
 
     console.log("EmailJS Success:", response);
 
-    alert("✅ Message sent successfully!");
+    alert("Message sent successfully!");
 
     setFormData({
       name: "",
@@ -92,7 +92,7 @@ export default function Contact() {
     console.error("EmailJS Error:", error);
 
     alert(
-      `❌ Failed to send message.
+      `Failed to send message.
 
 Status: ${error?.status || "Unknown"}
 
