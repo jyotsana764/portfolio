@@ -1,148 +1,111 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { FaGithub, FaFolder } from "react-icons/fa";
 import Container from "../ui/Container";
-
-const projects = [
-  {
-    title: "SafeHer - AI Powered Women Safety Platform",
-    status: "Ongoing",
-    description:
-      "An AI-powered women safety platform designed to enhance safety during events through emergency SOS alerts, live location sharing, secure authentication, and real-time communication.",
-    tech: [
-  "React.js",
-  "Tailwind CSS",
-  "JavaScript",
-  "Node.js",
-  "Express.js",
-  "MongoDB Atlas",
-  "Mongoose",
-  "JWT Authentication",
-  "bcrypt.js",
-  "REST API",
-  
-],
-    github: "#",
-    demo: "#",
-    ongoing: true,
-  },
-  {
-    title: "E-Commerce Website",
-    status: "Completed",
-    description:
-      "A full-stack e-commerce platform featuring secure authentication, product browsing, shopping cart, order management, and a responsive user interface for seamless online shopping.",
-    tech: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Tailwind CSS",
-    ],
-    github: "#",
-    demo: "#",
-    ongoing: true,
-  },
-];
+import SectionTitle from "../ui/SectionTitle";
+import Button from "../ui/Button";
+import { projects } from "../../data/projectsData";
 
 const Projects = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section id="projects" className="py-28 bg-slate-900">
+    <section id="projects" className="py-20 sm:py-28 bg-slate-950 border-t border-slate-900">
       <Container>
-        {/* Heading */}
+        <SectionTitle
+          badge="Featured Work"
+          title="Engineering Projects"
+          subtitle="Full-stack web applications demonstrating multi-tiered architecture, secure authentication, database schemas, and RESTful API integration."
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-24"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-[5px] text-white">
-            PROJECTS
-          </h2>
-
-          <h3 className="mt-3 text-lg md:text-xl text-slate-400">
-            Featured Projects
-          </h3>
-
-          <div className="w-20 h-1 bg-cyan-400 rounded-full mx-auto mt-5"></div>
-
-          <p className="mt-8 max-w-3xl mx-auto text-slate-400 text-lg leading-8">
-            A collection of projects showcasing my expertise in full-stack web
-            development, modern technologies, and problem-solving skills.
-          </p>
-        </motion.div>
-
-        {/* Cards */}
-
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
-              initial={{ opacity: 0, y: 60 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.2,
-              }}
-              viewport={{ once: true }}
-              className="bg-slate-800/70 backdrop-blur-md border border-slate-700 rounded-3xl p-8 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(34,211,238,0.25)] transition-all duration-300"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+              className="rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8 hover:border-slate-700 transition-all duration-200 flex flex-col justify-between"
             >
-              {/* Status */}
+              <div>
+                {/* Status Badge & Header */}
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                    <FaFolder className="w-4 h-4" />
+                  </div>
 
-              <span
-                className={`inline-block px-4 py-2 rounded-full text-sm font-medium ${
-                  project.ongoing
-                    ? "bg-yellow-500/10 border border-yellow-400/30 text-yellow-400"
-                    : "bg-green-500/10 border border-green-400/30 text-green-400"
-                }`}
-              >
-                {project.status}
-              </span>
-
-              {/* Title */}
-
-              <h3 className="mt-6 text-2xl font-bold text-white">
-                {project.title}
-              </h3>
-
-              {/* Description */}
-
-              <p className="mt-5 text-slate-300 leading-8">
-                {project.description}
-              </p>
-
-              {/* Tech Stack */}
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {project.tech.map((item) => (
                   <span
-                    key={item}
-                    className="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-400 text-sm"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium ${
+                      project.ongoing
+                        ? "bg-amber-500/10 border border-amber-500/30 text-amber-400"
+                        : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
+                    }`}
                   >
-                    {item}
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        project.ongoing ? "bg-amber-400" : "bg-emerald-400"
+                      }`}
+                    ></span>
+                    {project.status}
                   </span>
-                ))}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-slate-100 mt-2">
+                  {project.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mt-3.5">
+                  {project.description}
+                </p>
+
+                {/* Technologies */}
+                <div className="mt-6 pt-6 border-t border-slate-800/80">
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">
+                    Stack & Architecture
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-950 text-slate-300 border border-slate-800"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {/* Buttons */}
-
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a
+              {/* Action Links */}
+              <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-3">
+                <Button
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-lg border border-cyan-400 text-cyan-400 font-medium hover:bg-cyan-400 hover:text-slate-900 transition-all duration-300"
+                  variant="secondary"
+                  size="sm"
                 >
-                  GitHub
-                </a>
+                  <FaGithub className="w-3.5 h-3.5" />
+                  GitHub Repository
+                </Button>
 
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-lg border border-cyan-400 text-cyan-400 font-medium hover:bg-cyan-400 hover:text-slate-900 transition-all duration-300"
-                >
-                  Live Demo
-                </a>
+                {project.ongoing ? (
+                  <span className="text-xs font-mono text-slate-500 italic px-2">
+                    Actively in progress
+                  </span>
+                ) : (
+                  <Button
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="outline"
+                    size="sm"
+                  >
+                    Demo Link
+                  </Button>
+                )}
               </div>
             </motion.div>
           ))}

@@ -1,48 +1,61 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
-import { FaGraduationCap, FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaGraduationCap, FaLinkedin, FaGithub, FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
+import Container from "../ui/Container";
+import SectionTitle from "../ui/SectionTitle";
+import Button from "../ui/Button";
 
 const contactInfo = [
   {
-    icon: <MdEmail size={24} />,
+    icon: MdEmail,
     title: "Email",
     value: "sjotsana0808@gmail.com",
     link: "mailto:sjotsana0808@gmail.com",
   },
   {
-    icon: <MdPhone size={24} />,
+    icon: MdPhone,
     title: "Phone",
     value: "+91 8100261960",
     link: "tel:+918100261960",
   },
   {
-    icon: <MdLocationOn size={24} />,
+    icon: MdLocationOn,
     title: "Location",
     value: "Chennai, Tamil Nadu, India",
+    link: null,
   },
   {
-    icon: <FaGraduationCap size={22} />,
-    title: "College",
+    icon: FaGraduationCap,
+    title: "University",
     value: "SRM Institute of Science and Technology",
     link: "https://www.srmist.edu.in/",
   },
   {
-    icon: <FaLinkedin size={22} />,
+    icon: FaLinkedin,
     title: "LinkedIn",
-    value: "linkedin.com/in/shiv-jyotsana-kaushal-752bb0309",
+    value: "shiv-jyotsana-kaushal-752bb0309",
     link: "https://www.linkedin.com/in/shiv-jyotsana-kaushal-752bb0309/",
   },
   {
-    icon: <FaGithub size={22} />,
+    icon: FaGithub,
     title: "GitHub",
     value: "github.com/jyotsana764",
     link: "https://github.com/jyotsana764",
   },
+  {
+    icon: SiLeetcode,
+    title: "LeetCode",
+    value: "leetcode.com/u/jyotsanakasuhal_812/",
+    link: "https://leetcode.com/u/jyotsanakasuhal_812/",
+  },
 ];
 
 export default function Contact() {
+  const shouldReduceMotion = useReducedMotion();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -51,6 +64,7 @@ export default function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState({ type: null, message: "" });
 
   const handleChange = (e) => {
     setFormData({
@@ -60,178 +74,231 @@ export default function Contact() {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
+    setLoading(true);
+    setFeedback({ type: null, message: "" });
 
-  setLoading(true);
+    try {
+      const response = await emailjs.send(
+        "service_rdayjnr",
+        "template_htuzb0p",
+        {
+          name: formData.name,
+          email: formData.email,
+          title: formData.subject,
+          message: formData.message,
+          time: new Date().toLocaleString(),
+        },
+        "fkXS7W7lXXRDWn71S"
+      );
 
-  try {
-    const response = await emailjs.send(
-  "service_rdayjnr",
-  "template_htuzb0p",
-  {
-    name: formData.name,
-    email: formData.email,
-    title: formData.subject,
-    message: formData.message,
-    time: new Date().toLocaleString(),
-  },
-  "fkXS7W7lXXRDWn71S"
-);
+      console.log("EmailJS Success:", response);
+      setFeedback({
+        type: "success",
+        message: "Your message has been sent successfully! I will reply to you shortly.",
+      });
 
-    console.log("EmailJS Success:", response);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setFeedback({
+        type: "error",
+        message: `Failed to send message: ${
+          error?.text || error?.message || "Please reach out directly via email."
+        }`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    alert("Message sent successfully!");
-
-    setFormData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
-  } catch (error) {
-    console.error("EmailJS Error:", error);
-
-    alert(
-      `Failed to send message.
-
-Status: ${error?.status || "Unknown"}
-
-Message: ${error?.text || error?.message || "Unknown Error"}`
-    );
-  } finally {
-    setLoading(false);
-  }
-};
   return (
-    <section id="contact" className="py-24 px-6 bg-[#0f172a] text-white">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="border border-cyan-400 text-cyan-400 px-5 py-2 rounded-full uppercase tracking-widest text-sm">
-            Contact
-          </span>
+    <section id="contact" className="py-20 sm:py-28 bg-slate-950 border-t border-slate-900">
+      <Container>
+        <SectionTitle
+          badge="Get in Touch"
+          title="Let's Connect"
+          subtitle="I am actively looking for Full Stack Developer and Software Engineer internship opportunities. Feel free to reach out directly or send a message below."
+        />
 
-          <h2 className="text-5xl font-bold mt-6">
-            Let's <span className="text-cyan-400">Connect</span>
-          </h2>
-
-          <p className="text-slate-400 mt-5 max-w-2xl mx-auto">
-            I'm always open to discussing internships, full-stack development,
-            collaborations, and exciting opportunities. Feel free to reach out!
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 max-w-6xl mx-auto">
+          {/* Contact Details Column (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8"
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="lg:col-span-5 rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8 flex flex-col justify-between"
           >
-            <h3 className="text-2xl font-semibold mb-8 text-cyan-400">
-              Contact Information
-            </h3>
+            <div>
+              <h3 className="text-xl font-bold font-heading text-slate-100 mb-6">
+                Direct Contact & Profiles
+              </h3>
 
-            <div className="space-y-6">
-              {contactInfo.map((item, index) => (
-                <div key={index} className="flex items-start gap-4">
-                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition-all duration-300">
-                    {item.icon}
-                  </div>
+              <div className="space-y-4">
+                {contactInfo.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={index} className="flex items-start gap-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4" />
+                      </div>
 
-                  <div>
-                    <h4 className="font-semibold">{item.title}</h4>
-
-                    {item.link ? (
-                      <a
-                        href={item.link}
-                        target={
-                          item.link.startsWith("http")
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel="noopener noreferrer"
-                        className="text-slate-400 hover:text-cyan-400"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-slate-400">{item.value}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+                          {item.title}
+                        </p>
+                        {item.link ? (
+                          <a
+                            href={item.link}
+                            target={item.link.startsWith("http") ? "_blank" : undefined}
+                            rel={item.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                            className="text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors truncate block focus-visible:outline-none focus-visible:underline"
+                          >
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="text-sm font-medium text-slate-200 truncate">
+                            {item.value}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </motion.div>
 
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 40 }}
+          {/* Form Column (7 cols) */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 space-y-5"
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="lg:col-span-7 rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8"
           >
-            <h3 className="text-2xl font-semibold text-cyan-400">
-              Send a Message
+            <h3 className="text-xl font-bold font-heading text-slate-100 mb-2">
+              Send a Direct Message
             </h3>
+            <p className="text-sm text-slate-400 mb-6">
+              Have an open role, inquiry, or question? Fill out the form below.
+            </p>
 
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Your Name"
-              required
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400"
-            />
+            {/* Inline Feedback Banner */}
+            {feedback.type && (
+              <div
+                role="alert"
+                className={`mb-6 p-4 rounded-xl text-sm flex items-start gap-3 border ${
+                  feedback.type === "success"
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                    : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+                }`}
+              >
+                {feedback.type === "success" ? (
+                  <FaCheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                ) : (
+                  <FaExclamationCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                )}
+                <span className="leading-relaxed">{feedback.message}</span>
+              </div>
+            )}
 
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Your Email"
-              required
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400"
-            />
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                >
+                  Your Name <span className="text-cyan-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="e.g. John Doe"
+                  required
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                />
+              </div>
 
-            <input
-              type="text"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              placeholder="Subject"
-              required
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400"
-            />
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                >
+                  Your Email Address <span className="text-cyan-400">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="name@example.com"
+                  required
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                />
+              </div>
 
-            <textarea
-              rows={6}
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Write your message..."
-              required
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-cyan-400 resize-none"
-            />
+              <div>
+                <label
+                  htmlFor="subject"
+                  className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                >
+                  Subject <span className="text-cyan-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="Full Stack Opportunity / Collaboration"
+                  required
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                />
+              </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-cyan-400 hover:bg-cyan-300 disabled:opacity-60 text-slate-900 font-semibold py-3 rounded-lg transition duration-300"
-            >
-              {loading ? "Sending..." : "Send Message"}
-            </button>
-          </motion.form>
+              <div>
+                <label
+                  htmlFor="message"
+                  className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                >
+                  Message <span className="text-cyan-400">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  rows={5}
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Write your message or inquiry here..."
+                  required
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 resize-none"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                variant="primary"
+                size="md"
+                disabled={loading}
+                className="w-full mt-2"
+              >
+                {loading ? "Sending Message..." : "Send Message"}
+              </Button>
+            </form>
+          </motion.div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

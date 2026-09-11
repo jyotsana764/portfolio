@@ -1,78 +1,37 @@
 export const projects = [
   {
     id: 1,
-
-    title: "SafeHer - AI Powered Women Safety Platform",
-
-    status: "Ongoing",
-
+    title: "SafeHer – Women Safety Platform",
+    status: "Active Development",
+    ongoing: true,
     description:
-      "An AI-powered Women Safety Platform currently under development using the MERN Stack. The platform enhances women's safety during concerts, college fests, marathons, and night events by providing SOS alerts, live location sharing, trusted contact notifications, event organizer alerts, and real-time emergency response support.",
-
+      "Building a women safety web application using a multi-tiered architecture with React.js, Node.js, Express.js, and MongoDB. Implemented backend APIs and MongoDB database integration for managing application data, along with secure user registration and login authentication.",
     technologies: [
-      "React",
+      "React.js",
       "Node.js",
       "Express.js",
       "MongoDB",
       "Tailwind CSS",
-      "JWT",
-      "Socket.io",
-      "Google Maps API",
+      "REST APIs",
     ],
-
-    image: "/projects/safeher.png",
-
-    github: "https://github.com/yourusername/safeher",
-
+    github: "https://github.com/jyotsana764",
     demo: "#",
   },
-
   {
     id: 2,
-
-    title: "Hospital Management System",
-
+    title: "MediSwift – Smart Hospital Management System",
     status: "Completed",
-
+    ongoing: false,
     description:
-      "A full-stack Hospital Management System developed to manage patient registration, doctor appointments, medical records, and secure role-based authentication. The system improves hospital workflow with an intuitive user interface.",
-
+      "Developed a responsive Hospital Management System using React.js, Node.js, Express.js, and MongoDB. Implemented secure user authentication and role-based access for patients, doctors, and administrators. Built appointment booking, patient record management, and doctor dashboard modules using REST APIs. Integrated MongoDB for efficient healthcare data storage and retrieval, improving system usability.",
     technologies: [
-      "React",
+      "React.js",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "JWT",
+      "REST APIs",
     ],
-
-    image: "/projects/hospital.png",
-
-    github: "https://github.com/yourusername/hospital-management",
-
-    demo: "#",
-  },
-
-  {
-    id: 3,
-
-    title: "E-Commerce Website",
-
-    status: "Completed",
-
-    description:
-      "A responsive E-Commerce website featuring product browsing, shopping cart, user authentication, and order management to provide a seamless online shopping experience.",
-
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "MongoDB",
-    ],
-
-    image: "/projects/ecommerce.png",
-
-    github: "https://github.com/yourusername/ecommerce",
-
+    github: "https://github.com/jyotsana764",
     demo: "#",
   },
 ];

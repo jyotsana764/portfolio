@@ -1,174 +1,112 @@
 import {
   FaGraduationCap,
-  FaMapMarkerAlt,
   FaLaptopCode,
-  FaEnvelope,
+  FaCode,
+  FaUsers,
 } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Container from "../ui/Container";
-import profile from "../../assets/images/profile.png";
+import SectionTitle from "../ui/SectionTitle";
+
+const bentoCards = [
+  {
+    icon: FaLaptopCode,
+    badge: "Engineering Focus",
+    title: "Full Stack Development",
+    description:
+      "Hands-on experience developing multi-tiered web applications using React.js, Node.js, Express.js, and MongoDB, alongside backend API development in Python and MySQL.",
+  },
+  {
+    icon: FaGraduationCap,
+    badge: "Academics",
+    title: "Academic Foundation",
+    description:
+      "Currently pursuing Master of Computer Applications (MCA) at SRMIST, Kattankulathur (Current CGPA: 10.0 / 10). Graduated with Bachelor of Computer Applications (BCA) from The Heritage Academy (7.99 YGPA).",
+  },
+  {
+    icon: FaUsers,
+    badge: "Campus Activities",
+    title: "Campus Involvement",
+    description:
+      "Active participant in technical student communities at SRMIST: Member — IoT Club, SRMIST; Public Relations Team — LiveWire, Directorate of IoT & Innovation.",
+  },
+  {
+    icon: FaCode,
+    badge: "Foundations",
+    title: "DSA & Problem Solving",
+    description:
+      "Active problem solver practicing Data Structures and Algorithms on LeetCode with Java. Grounded in core Computer Science fundamentals: OOPS, DBMS, Operating Systems, and Computer Networks.",
+  },
+];
 
 const About = () => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const cardVariant = {
+    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 },
+    visible: (i) => ({
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.4, delay: i * 0.1, ease: "easeOut" },
+    }),
+  };
+
   return (
-    <section id="about" className="py-24 bg-slate-900">
+    <section id="about" className="py-20 sm:py-28 bg-slate-950 border-t border-slate-900">
       <Container>
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="border border-cyan-400 text-cyan-400 px-5 py-2 rounded-full uppercase tracking-widest text-sm">
-            About Me
-          </span>
+        <SectionTitle
+          badge="About & Campus Involvement"
+          title="Background & Technical Journey"
+          subtitle="Motivated MCA student with hands-on Full Stack Development experience through internships, academic coursework, and engineering projects."
+        />
 
-          <h2 className="text-4xl md:text-5xl font-bold text-white mt-6">
-            Get To Know <span className="text-cyan-400">Me</span>
-          </h2>
-
-          <p className="text-slate-400 mt-5 max-w-2xl mx-auto">
-  A passionate Full Stack MERN Developer and MCA student who enjoys
-  building modern web applications and continuously learning new
-  technologies.
-</p>
-        </motion.div>
-
-        {/* About Content */}
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-
-          {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="flex justify-center"
-          >
-            <motion.img
-              whileHover={{ scale: 1.04 }}
-              transition={{ duration: 0.3 }}
-              src={profile}
-              alt="Shiv Jyotsana Kaushal"
-              className="w-72 md:w-80 rounded-3xl border-2 border-cyan-400 shadow-[0_0_30px_rgba(34,211,238,0.3)]"
-            />
-          </motion.div>
-
-          {/* Right */}
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-4xl font-bold text-white">
-              Shiv Jyotsana Kaushal
-            </h3>
-
-            <h4 className="text-cyan-400 text-2xl mt-3">
-  MCA Student | Aspiring Full Stack MERN Developer
-</h4>
-
-            <p className="text-slate-300 leading-8 mt-8">
-              I'm currently pursuing my Master of Computer Applications (MCA)
-              at SRM Institute of Science and Technology, Kattankulathur,
-              Chennai.
-        <br /><br />
-            I enjoy developing responsive, user-friendly web applications
-              using React.js, Node.js, Express.js, MongoDB, JavaScript, and
-              Tailwind CSS. I'm continuously improving my problem-solving,
-              Java, and Data Structures & Algorithms skills to become a
-              professional software engineer.
-          <br /><br />
-              My goal is to contribute to impactful projects, gain industry
-              experience through internships, and build scalable applications
-              that solve real-world problems.
-            </p>
-          </motion.div>
+        {/* Narrative Biography */}
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            I am pursuing my Master of Computer Applications at SRM Institute of Science
+            and Technology, Kattankulathur. I am passionate about building reliable,
+            responsive web applications that solve real-world problems. With strong
+            foundations in Java, JavaScript, the MERN stack, and relational databases, I
+            continuously strive to write testable, modular, and maintainable software.
+          </p>
         </div>
 
-        {/* Information Cards */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-20"
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
+        {/* 4-Card Bento Summary Grid */}
+        <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
+          {bentoCards.map((card, index) => {
+            const Icon = card.icon;
+            return (
+              <motion.div
+                key={card.title}
+                custom={index}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={cardVariant}
+                className="group relative rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-7 hover:border-slate-700 hover:bg-slate-900/80 transition-all duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors duration-200">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/60">
+                      {card.badge}
+                    </span>
+                  </div>
 
-          {/* Education */}
-          <div className="bg-slate-800/60 backdrop-blur-md border border-slate-700 rounded-2xl p-6 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)] transition duration-300">
+                  <h3 className="text-xl font-bold font-heading text-slate-100 mt-2">
+                    {card.title}
+                  </h3>
 
-            <FaGraduationCap className="text-cyan-400 text-3xl mb-4" />
-
-            <h4 className="text-xl font-semibold text-white">
-              Education
-            </h4>
-
-            <p className="text-slate-400 mt-2">
-              MCA
-            </p>
-
-            <p className="text-slate-500 text-sm">
-              SRM Institute of Science and Technology
-            </p>
-
-          </div>
-
-          {/* Location */}
-          <div className="bg-slate-800/60 backdrop-blur-md border border-slate-700 rounded-2xl p-6 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)] transition duration-300">
-
-            <FaMapMarkerAlt className="text-cyan-400 text-3xl mb-4" />
-
-            <h4 className="text-xl font-semibold text-white">
-              Location
-            </h4>
-
-            <p className="text-slate-400 mt-2">
-              Chennai, Tamil Nadu, India
-            </p>
-
-          </div>
-
-          {/* Tech Stack */}
-          <div className="bg-slate-800/60 backdrop-blur-md border border-slate-700 rounded-2xl p-6 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)] transition duration-300">
-
-            <FaLaptopCode className="text-cyan-400 text-3xl mb-4" />
-
-            <h4 className="text-xl font-semibold text-white">
-              Tech Stack
-            </h4>
-
-            <p className="text-slate-400 mt-2">
-              React.js • Node.js • Express.js
-            </p>
-
-            <p className="text-slate-500 text-sm">
-              MongoDB • Java • Tailwind CSS
-            </p>
-
-          </div>
-
-          {/* Email */}
-          <div className="bg-slate-800/60 backdrop-blur-md border border-slate-700 rounded-2xl p-6 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)] transition duration-300">
-
-            <FaEnvelope className="text-cyan-400 text-3xl mb-4" />
-
-            <h4 className="text-xl font-semibold text-white">
-              Email
-            </h4>
-
-            <a
-              href="mailto:sjotsana0808@gmail.com"
-              className="text-slate-400 hover:text-cyan-400 break-all transition"
-            >
-              sjotsana0808@gmail.com
-            </a>
-
-          </div>
-
-        </motion.div>
+                  <p className="text-slate-400 text-sm leading-relaxed mt-2.5">
+                    {card.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </Container>
     </section>
   );

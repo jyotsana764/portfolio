@@ -1,146 +1,107 @@
-import { motion } from "framer-motion";
-import { FaGraduationCap } from "react-icons/fa";
+import { motion, useReducedMotion } from "framer-motion";
+import { FaGraduationCap, FaMapMarkerAlt } from "react-icons/fa";
 import Container from "../ui/Container";
+import SectionTitle from "../ui/SectionTitle";
 
 const educationData = [
   {
     degree: "Master of Computer Applications (MCA)",
     institute: "SRM Institute of Science and Technology",
     location: "Kattankulathur, Chennai, Tamil Nadu",
-    duration: "2025 – 2027 (Expected)",
-    score: "Current CGPA : 10.0 / 10",
+    duration: "Expected 2027 (2025 – 2027)",
+    score: "Current CGPA: 9.41 / 10",
+    highlight: true,
+    description:
+      "Advanced coursework in Full Stack Development, Object-Oriented Software Engineering, Database Systems, and Cloud Computing while actively participating in collegiate hackathons.",
   },
   {
     degree: "Bachelor of Computer Applications (BCA)",
     institute: "The Heritage Academy",
     location: "Kolkata, West Bengal",
     duration: "2021 – 2024",
-    score: "YGPA : 7.99 / 10",
+    score: "YGPA: 7.99 / 10",
+    highlight: false,
+    description:
+      "Built foundational knowledge in Computer Science, Data Structures & Algorithms, Database Management, and Object-Oriented Programming with practical software projects.",
   },
   {
-    degree: "Higher Secondary (Class XII)",
+    degree: "Higher Secondary(Class  XII)",
     institute: "Sri Chaitanya Techno School",
     location: "Visakhapatnam, Andhra Pradesh",
-    duration: "2020",
-    score: "Percentage : 63.12%",
+    duration: "2018 – 2020",
+    score: "YGPA: 63.2%",
+    highlight: false,
+   
   },
 ];
 
 const Education = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section
-      id="education"
-      className="py-28 bg-slate-950"
-    >
+    <section id="education" className="py-20 sm:py-28 bg-slate-950 border-t border-slate-900">
       <Container>
+        <SectionTitle
+          badge="Academic Background"
+          title="Education & Qualifications"
+          subtitle="Strong academic foundation in Computer Science and Software Development with verified institutional distinctions."
+        />
 
-        {/* Section Heading */}
-
-<motion.div
-  initial={{ opacity: 0, y: 80 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.8 }}
-  viewport={{ once: true }}
-  className="text-center mb-24"
->
-
-  {/* Main Heading */}
-
-  <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-[5px] text-white">
-  EDUCATION
-</h2>
-
-  {/* Subtitle */}
-
-  <h3 className="mt-4 text-xl md:text-2xl font-medium text-slate-400">
-    Academic Journey
-  </h3>
-
-  {/* Divider */}
-
-  <div className="w-20 h-1 bg-cyan-400 rounded-full mx-auto mt-5"></div>
-
-  {/* Description */}
-
-  <p className="mt-8 max-w-3xl mx-auto text-slate-400 text-lg leading-8">
-    Building a strong academic foundation in Computer Science,
-    Software Development, and modern technologies while
-    continuously enhancing technical knowledge and
-    problem-solving skills.
-  </p>
-
-</motion.div>
-
-
-
-        {/* Timeline */}
-
-        <div className="relative">
-
-          {/* Vertical Line */}
-
-          <div className="hidden md:block absolute left-7 top-0 h-full w-1 bg-cyan-500 rounded-full"></div>
-
-          <div className="space-y-12">
-
-            {educationData.map((item, index) => (
-
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -80 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: index * 0.2,
-                }}
-                viewport={{ once: true }}
-                className="relative flex gap-8"
-              >
-
-                {/* Timeline Icon */}
-
-                <div className="hidden md:flex w-14 h-14 rounded-full bg-cyan-500 items-center justify-center shadow-lg z-10">
-                  <FaGraduationCap className="text-white text-2xl" />
-                </div>
-
-                {/* Card */}
-
-                <div className="flex-1 bg-slate-800/70 backdrop-blur-md border border-slate-700 rounded-3xl p-8 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(34,211,238,0.25)] transition-all duration-300">
-
-                  <h3 className="text-2xl font-bold text-white">
-                    {item.degree}
-                  </h3>
-
-                  <p className="text-cyan-400 text-lg mt-3">
-                    {item.institute}
-                  </p>
-
-                  <p className="text-slate-400 mt-2">
-                    {item.location}
-                  </p>
-
-                  <div className="flex flex-wrap gap-6 mt-6">
-
-                    <span className="px-4 py-2 rounded-full bg-slate-900 text-slate-300 text-sm">
-                      {item.duration}
-                    </span>
-
-                    <span className="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 text-sm font-semibold">
-                      {item.score}
-                    </span>
-
+        <div className="max-w-3xl mx-auto space-y-6">
+          {educationData.map((item, index) => (
+            <motion.div
+              key={item.degree}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+              className={`rounded-2xl bg-slate-900/50 border p-6 sm:p-8 transition-all duration-200 ${
+                item.highlight
+                  ? "border-cyan-500/30 bg-gradient-to-b from-slate-900/80 to-slate-900/40"
+                  : "border-slate-800 hover:border-slate-700"
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-800/80">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                    <FaGraduationCap className="w-5 h-5" />
                   </div>
-
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-slate-100">
+                      {item.degree}
+                    </h3>
+                    <p className="text-cyan-400 font-medium text-sm sm:text-base mt-0.5">
+                      {item.institute}
+                    </p>
+                    <p className="inline-flex items-center gap-1.5 text-xs text-slate-400 mt-1">
+                      <FaMapMarkerAlt className="w-3 h-3 text-slate-500" />
+                      {item.location}
+                    </p>
+                  </div>
                 </div>
 
-              </motion.div>
+                <div className="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0">
+                  <span className="text-xs font-mono px-3 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700/60">
+                    {item.duration}
+                  </span>
+                  <span
+                    className={`text-xs font-mono font-semibold px-3 py-1 rounded-md ${
+                      item.highlight
+                        ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                        : "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30"
+                    }`}
+                  >
+                    {item.score}
+                  </span>
+                </div>
+              </div>
 
-            ))}
-
-          </div>
-
+              <p className="text-sm text-slate-300 leading-relaxed mt-4">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
-
       </Container>
     </section>
   );
