@@ -11,7 +11,7 @@ import Button from "../ui/Button";
 const contactInfo = [
   {
     icon: MdEmail,
-    title: "Email",
+    title: "Direct Email",
     value: "sjotsana0808@gmail.com",
     link: "mailto:sjotsana0808@gmail.com",
   },
@@ -36,7 +36,7 @@ const contactInfo = [
   {
     icon: FaLinkedin,
     title: "LinkedIn",
-    value: "shiv-jyotsana-kaushal-752bb0309",
+    value: "linkedin.com/in/shiv-jyotsana-kaushal",
     link: "https://www.linkedin.com/in/shiv-jyotsana-kaushal-752bb0309/",
   },
   {
@@ -66,11 +66,12 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState({ type: null, message: "" });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -95,7 +96,7 @@ export default function Contact() {
       console.log("EmailJS Success:", response);
       setFeedback({
         type: "success",
-        message: "Your message has been sent successfully! I will reply to you shortly.",
+        message: "Your message has been delivered! I will reply to your email shortly.",
       });
 
       setFormData({
@@ -118,39 +119,39 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-slate-950 border-t border-slate-900">
+    <section id="contact" className="py-20 sm:py-28 bg-slate-950 border-t border-slate-900 relative">
       <Container>
         <SectionTitle
-          badge="Get in Touch"
-          title="Let's Connect"
-          subtitle="I am actively looking for Full Stack Developer and Software Engineer internship opportunities. Feel free to reach out directly or send a message below."
+          badge="07 — Contact & Hiring"
+          title="Get in Touch & Career Opportunities"
+          subtitle="Open for Full Stack Developer, Software Engineer, and MERN Stack opportunities. Reach out via email or send a direct inquiry below."
         />
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 max-w-6xl mx-auto items-start">
           {/* Contact Details Column (5 cols) */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -44 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8 flex flex-col justify-between"
           >
             <div>
               <h3 className="text-xl font-bold font-heading text-slate-100 mb-6">
-                Direct Contact & Profiles
+                Direct Channels & Profiles
               </h3>
 
               <div className="space-y-4">
-                {contactInfo.map((item, index) => {
+                {contactInfo.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={index} className="flex items-start gap-3.5">
+                    <div key={item.title} className="flex items-start gap-3.5 p-2 rounded-xl hover:bg-slate-950/60 transition-colors">
                       <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
                         <Icon className="w-4 h-4" />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+                        <p className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
                           {item.title}
                         </p>
                         {item.link ? (
@@ -158,12 +159,12 @@ export default function Contact() {
                             href={item.link}
                             target={item.link.startsWith("http") ? "_blank" : undefined}
                             rel={item.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                            className="text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors truncate block focus-visible:outline-none focus-visible:underline"
+                            className="text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors truncate block focus-visible:outline-none focus-visible:underline"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <p className="text-sm font-medium text-slate-200 truncate">
+                          <p className="text-xs sm:text-sm font-medium text-slate-200 truncate">
                             {item.value}
                           </p>
                         )}
@@ -177,24 +178,24 @@ export default function Contact() {
 
           {/* Form Column (7 cols) */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 44 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 rounded-2xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8"
           >
-            <h3 className="text-xl font-bold font-heading text-slate-100 mb-2">
-              Send a Direct Message
+            <h3 className="text-xl font-bold font-heading text-slate-100 mb-1">
+              Send a Message
             </h3>
-            <p className="text-sm text-slate-400 mb-6">
-              Have an open role, inquiry, or question? Fill out the form below.
+            <p className="text-xs sm:text-sm text-slate-400 mb-6">
+              Inquiring about a full-stack role, project, or technical interview? Fill out the form below.
             </p>
 
             {/* Inline Feedback Banner */}
             {feedback.type && (
               <div
                 role="alert"
-                className={`mb-6 p-4 rounded-xl text-sm flex items-start gap-3 border ${
+                className={`mb-6 p-4 rounded-xl text-xs sm:text-sm flex items-start gap-3 border ${
                   feedback.type === "success"
                     ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
                     : "bg-rose-500/10 border-rose-500/30 text-rose-300"
@@ -223,7 +224,7 @@ export default function Contact() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="e.g. John Doe"
+                  placeholder="e.g. Recruiter / Hiring Manager"
                   required
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 />
@@ -242,7 +243,7 @@ export default function Contact() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="name@example.com"
+                  placeholder="name@company.com"
                   required
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 />
@@ -261,7 +262,7 @@ export default function Contact() {
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="Full Stack Opportunity / Collaboration"
+                  placeholder="Full Stack Opportunity / Technical Discussion"
                   required
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 />
@@ -280,7 +281,7 @@ export default function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Write your message or inquiry here..."
+                  placeholder="Write your message, position details, or inquiry here..."
                   required
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 resize-none"
                 />

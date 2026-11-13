@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 
 const roles = [
   "Full Stack MERN Developer",
-  "MCA Student @ SRMIST (10.0 CGPA)",
-  "Aspiring Software Engineer",
-  "Problem Solver & Algorithms Practitioner",
+  "MCA Student at SRMIST",
+  "Building with React and Node.js",
+  "Learning by making real projects",
 ];
 
 const TypingText = () => {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState("Full Stack MERN");
   const [isDeleting, setIsDeleting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () =>

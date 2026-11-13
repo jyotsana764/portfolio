@@ -12,19 +12,21 @@ import ScrollToTop from "./components/ui/ScrollToTop";
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-white">
+    <div className="portfolio-light min-h-screen bg-[#f6f8fc] text-[#17202b] selection:bg-indigo-200 selection:text-slate-950">
       <Navbar />
-      <main id="main-content" className="flex-grow">
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Achievements />
-        <Contact />
-      </main>
-      <Footer />
+      <div className="portfolio-content min-w-0 xl:ml-[270px]">
+        <main id="main-content">
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Education />
+          <Achievements />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
       <ScrollToTop />
     </div>
   );

@@ -1,237 +1,134 @@
-import { useState, useEffect } from "react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import Button from "../ui/Button";
 import { portfolioData } from "../../data/portfolioData";
+import profile from "../../assets/images/profile.png";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Contact", href: "#contact" },
+  { name: "Overview", href: "#home", num: "01" },
+  { name: "About", href: "#about", num: "02" },
+  { name: "Skills", href: "#skills", num: "03" },
+  { name: "Experience", href: "#experience", num: "04" },
+  { name: "Projects", href: "#projects", num: "05" },
+  { name: "Education", href: "#education", num: "06" },
+  { name: "Achievements", href: "#achievements", num: "07" },
+  { name: "Contact", href: "#contact", num: "08" },
 ];
 
-const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+const socialLinks = [
+  { label: "GitHub", href: portfolioData.social.github, Icon: FaGithub },
+  { label: "LinkedIn", href: portfolioData.social.linkedin, Icon: FaLinkedin },
+  { label: "LeetCode", href: portfolioData.social.leetcode, Icon: SiLeetcode },
+];
+
+export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
-  const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      const sections = ["home", ...navLinks.map((l) => l.href.substring(1))];
-      const scrollPosition = window.scrollY + 100;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
+    const updateActiveSection = () => {
+      const position = window.scrollY + window.innerHeight * 0.34;
+      for (const link of [...navLinks].reverse()) {
+        const section = document.querySelector(link.href);
+        if (section && section.offsetTop <= position) {
+          setActiveSection(link.href.slice(1));
+          return;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveSection);
   }, []);
 
-  // Close menu on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
+  const linkClass = (href) =>
+    `portfolio-nav-link ${activeSection === href.slice(1) ? "is-active" : ""}`;
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50">
-      <nav
-        aria-label="Main Navigation"
-        className={`w-full transition-colors duration-200 bg-slate-950/80 backdrop-blur-md border-b ${
-          scrolled ? "border-slate-800 shadow-sm shadow-black/20" : "border-slate-800/60"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-          {/* Logo */}
-          <a
-            href="#home"
-            className="flex items-center gap-2 text-slate-100 hover:text-cyan-400 font-heading font-bold text-lg sm:text-xl tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1"
-          >
-            <span className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono text-sm font-semibold">
-              SK
-            </span>
-            <span className="hidden sm:inline">Shiv Jyotsana</span>
+    <>
+      <motion.div className="portfolio-progress" style={{ scaleX: progress }} aria-hidden="true" />
+
+      <header className="portfolio-nav fixed inset-x-0 top-0 z-50 xl:inset-y-0 xl:right-auto xl:w-[270px]">
+        <div className="portfolio-mobile-brand flex items-center justify-between px-4 py-3 xl:hidden">
+          <a href="#home" className="portfolio-brand" aria-label="Shiv Jyotsana Kaushal, home">
+            <span className="portfolio-brand-mark">SK</span>
+            <span>Shiv Jyotsana</span>
           </a>
-
-          {/* Desktop Navigation */}
-          <ul className="hidden xl:flex items-center gap-1 text-sm font-medium text-slate-300">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className={`px-3 py-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                      isActive
-                        ? "text-cyan-400 bg-cyan-500/10 font-semibold"
-                        : "text-slate-300 hover:text-white hover:bg-slate-850"
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Compact Desktop Navigation for Medium Screens (LG) */}
-          <ul className="hidden md:flex xl:hidden items-center gap-1 text-xs font-medium text-slate-300">
-            {navLinks.slice(0, 5).map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className={`px-2.5 py-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                      isActive
-                        ? "text-cyan-400 bg-cyan-500/10 font-semibold"
-                        : "text-slate-300 hover:text-white hover:bg-slate-850"
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Right Action Cluster */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href={portfolioData.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="p-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-850 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <FaGithub className="w-4 h-4" />
-            </a>
-
-            <a
-              href={portfolioData.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="p-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-850 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <FaLinkedin className="w-4 h-4" />
-            </a>
-
-            <a
-              href={portfolioData.social.leetcode}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LeetCode Profile"
-              className="p-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-850 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <SiLeetcode className="w-4 h-4" />
-            </a>
-
-            <Button
-              href={portfolioData.resume}
-              downloadName="Shiv_Jyotsana_Kaushal_Resume.pdf"
-              variant="primary"
-              size="sm"
-            >
-              Resume
-            </Button>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex items-center gap-2 md:hidden">
-            <Button
-              href={portfolioData.resume}
-              downloadName="Shiv_Jyotsana_Kaushal_Resume.pdf"
-              variant="primary"
-              size="sm"
-            >
-              Resume
-            </Button>
-
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-expanded={menuOpen}
-              aria-label="Toggle navigation menu"
-              className="p-2 text-slate-300 hover:text-white rounded-lg hover:bg-slate-850 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              {menuOpen ? <HiX className="w-6 h-6" /> : <HiOutlineMenuAlt3 className="w-6 h-6" />}
-            </button>
-          </div>
+          <Button href={portfolioData.resume} downloadName="Shiv_Jyotsana_Kaushal_Resume.pdf" variant="primary" size="sm" className="hero-primary">
+            <FaDownload className="h-3 w-3" /> Resume
+          </Button>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        {menuOpen && (
-          <div className="md:hidden bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 px-4 py-4 space-y-1 shadow-xl">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-cyan-400 bg-cyan-500/10 font-semibold"
-                      : "text-slate-300 hover:text-white hover:bg-slate-850"
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
+        <aside className="portfolio-rail hidden h-full flex-col px-6 py-8 xl:flex">
+          <a href="#home" className="portfolio-brand" aria-label="Shiv Jyotsana Kaushal, home">
+            <span className="portfolio-brand-mark">SK</span>
+            <span>Shiv Jyotsana</span>
+          </a>
 
-            <div className="pt-4 mt-2 border-t border-slate-800/80 flex items-center justify-around">
-              <a
-                href={portfolioData.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="p-2 text-slate-300 hover:text-cyan-400"
-              >
-                <FaGithub className="w-5 h-5" />
-              </a>
-              <a
-                href={portfolioData.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="p-2 text-slate-300 hover:text-cyan-400"
-              >
-                <FaLinkedin className="w-5 h-5" />
-              </a>
-              <a
-                href={portfolioData.social.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LeetCode Profile"
-                className="p-2 text-slate-300 hover:text-cyan-400"
-              >
-                <SiLeetcode className="w-5 h-5" />
-              </a>
-            </div>
+          <div className="portfolio-rail-profile mt-12">
+            <img src={profile} alt="Shiv Jyotsana Kaushal" className="portfolio-rail-avatar" />
+            <p className="portfolio-kicker">SOFTWARE DEVELOPER</p>
+            <h2 className="portfolio-name mt-3 text-sm font-bold leading-tight">Shiv Jyotsana Kaushal</h2>
+            <p className="mt-2.5 text-xs leading-[1.35rem] text-slate-500">
+              MCA student at SRMIST. I build full-stack products with React, Node.js, and MongoDB.
+            </p>
+            <span className="portfolio-location mt-5 inline-flex items-center gap-2">
+              <span className="portfolio-status-dot" /> Chennai, India
+            </span>
           </div>
-        )}
-      </nav>
-    </header>
-  );
-};
 
-export default Navbar;
+          <nav aria-label="Portfolio navigation" className="mt-10">
+            <p className="portfolio-kicker mb-3">ON THIS PAGE</p>
+            <ul className="space-y-1">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={linkClass(link.href)}
+                    aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
+                  >
+                    <span className="portfolio-nav-number">{link.num}</span>
+                    <span>{link.name}</span>
+                    {activeSection === link.href.slice(1) && <motion.span layoutId="rail-active" className="portfolio-nav-active" />}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-auto pt-8">
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="portfolio-social-link">
+                  <Icon />
+                </a>
+              ))}
+              <Button href={portfolioData.resume} downloadName="Shiv_Jyotsana_Kaushal_Resume.pdf" variant="primary" size="sm" className="hero-primary ml-auto">
+                <FaDownload className="h-3 w-3" /> Resume
+              </Button>
+            </div>
+            <p className="mt-5 text-[11px] text-slate-500">© {new Date().getFullYear()} Shiv Jyotsana Kaushal</p>
+          </div>
+        </aside>
+
+        <nav aria-label="Portfolio navigation" className="portfolio-mobile-links flex gap-1 overflow-x-auto px-3 pb-2 xl:hidden">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className={linkClass(link.href)}
+              aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
+            >
+              {link.name}
+              {activeSection === link.href.slice(1) && <motion.span layoutId="mobile-nav-active" className="portfolio-mobile-active" />}
+            </a>
+          ))}
+        </nav>
+      </header>
+    </>
+  );
+}

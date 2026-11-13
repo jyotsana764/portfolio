@@ -2,23 +2,494 @@
 
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Space Grotesk", sans-serif;
+  --font-heading: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  scroll-padding-top: 6.5rem;
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #030712;
-  color: #f8fafc;
+  background-color: #f6f8fc;
+  color: #17202b;
   overflow-x: hidden;
+}
+
+/* Cool, high-contrast portfolio palette with a confident blue accent. */
+.portfolio-light [class*="bg-slate-950"] { background-color: #f6f8fc !important; }
+.portfolio-light [class*="bg-slate-900"] { background-color: #eef2f8 !important; }
+.portfolio-light [class*="bg-slate-800"] { background-color: #e3e9f2 !important; }
+.portfolio-light [class*="text-slate-50"],
+.portfolio-light [class*="text-slate-100"] { color: #17202b !important; }
+.portfolio-light [class*="text-slate-200"],
+.portfolio-light [class*="text-slate-300"] { color: #3f4d5a !important; }
+.portfolio-light [class*="text-slate-400"] { color: #5e6b77 !important; }
+.portfolio-light [class*="text-slate-500"] { color: #75818c !important; }
+.portfolio-light [class*="border-slate-900"],
+.portfolio-light [class*="border-slate-800"],
+.portfolio-light [class*="border-slate-700"] { border-color: rgba(23, 32, 43, 0.12) !important; }
+.portfolio-light [class*="text-cyan-"] { color: #3b5bdb !important; }
+.portfolio-light [class*="bg-cyan-"] { background-color: rgba(59, 91, 219, 0.1) !important; }
+.portfolio-light [class*="border-cyan-"] { border-color: rgba(59, 91, 219, 0.24) !important; }
+.portfolio-light [class*="hover:text-cyan-"]:hover,
+.portfolio-light [class*="hover:text-white"]:hover { color: #2f46b6 !important; }
+.portfolio-light [class*="hover:border-cyan-"]:hover { border-color: rgba(59, 91, 219, 0.42) !important; }
+.portfolio-light [class*="text-violet-"] { color: #6545cf !important; }
+.portfolio-light [class*="bg-violet-"] { background-color: rgba(101, 69, 207, 0.09) !important; }
+.portfolio-light [class*="border-violet-"] { border-color: rgba(101, 69, 207, 0.22) !important; }
+.portfolio-light [class*="bg-gradient-to-b"] { background-image: linear-gradient(to bottom, #ffffff, #f8fafb) !important; }
+.portfolio-light [class*="bg-gradient-to-r"] { background-image: linear-gradient(to right, #3b5bdb, #7857e8) !important; }
+.portfolio-light [class*="shadow-black"],
+.portfolio-light [class*="shadow-2xl"],
+.portfolio-light [class*="shadow-xl"] { --tw-shadow-color: rgba(23, 32, 43, 0.08) !important; }
+
+.portfolio-light [class*="rounded-2xl"][class*="bg-slate-900"] {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.portfolio-light [class*="rounded-2xl"][class*="bg-slate-900"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(23, 32, 43, 0.1);
+  border-color: rgba(59, 91, 219, 0.38) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-light [class*="rounded-2xl"][class*="bg-slate-900"] {
+    transition: none;
+  }
+  .portfolio-light [class*="rounded-2xl"][class*="bg-slate-900"]:hover {
+    transform: none;
+  }
+}
+
+.portfolio-light {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.portfolio-light h1,
+.portfolio-light h2,
+.portfolio-light h3,
+.portfolio-light h4 {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -0.035em;
+  color: #17202b;
+}
+
+.portfolio-light h1 { font-weight: 750; }
+.portfolio-light h2 { font-weight: 700; }
+.portfolio-light h3,
+.portfolio-light h4 { font-weight: 650; }
+
+.portfolio-light .portfolio-name {
+  color: #17202b !important;
+  font-family: "Space Grotesk", "Inter", sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.portfolio-light .hero-stage h1 {
+  font-size: clamp(2.2rem, 3.6vw, 3.3rem) !important;
+}
+
+.portfolio-light section:not(.hero-stage) h2 {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem) !important;
+}
+
+.portfolio-light section h3 {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem) !important;
+}
+
+.portfolio-light section:not(.hero-stage) h2::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b5bdb, #7857e8);
+}
+
+.portfolio-light nav ul li > a {
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.portfolio-light nav ul li > a:hover {
+  transform: translateY(-1px);
+}
+
+.portfolio-light nav ul li > a:focus-visible {
+  outline: 2px solid #3b5bdb;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.portfolio-light button,
+.portfolio-light a[class*="inline-flex"][class*="rounded"] {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.portfolio-light button:hover:not(:disabled),
+.portfolio-light a[class*="inline-flex"][class*="rounded"]:hover {
+  transform: translateY(-2px);
+}
+
+.portfolio-light p {
+  text-wrap: pretty;
+}
+
+.portfolio-light .font-mono {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0.025em;
+}
+
+.portfolio-light input,
+.portfolio-light textarea {
+  background-color: #fff !important;
+  color: #17202b !important;
+  border-color: rgba(23, 32, 43, 0.2) !important;
+}
+
+.portfolio-light input::placeholder,
+.portfolio-light textarea::placeholder { color: #87919b !important; }
+
+.portfolio-progress {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #3b5bdb, #7857e8, #23a6d5);
+}
+
+.portfolio-nav {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(23, 32, 43, 0.09);
+  box-shadow: 0 8px 24px rgba(23, 32, 43, 0.04);
+  backdrop-filter: blur(16px);
+}
+
+.portfolio-rail {
+  background: #fff;
+  border-right: 1px solid rgba(23, 32, 43, 0.1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.portfolio-rail::-webkit-scrollbar { display: none; }
+
+.portfolio-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #17202b;
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.portfolio-brand-mark {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: white;
+  background: linear-gradient(140deg, #3b5bdb, #7857e8);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 14px rgba(59, 91, 219, 0.2);
+}
+
+.portfolio-rail-avatar {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.85rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  box-shadow: 0 0 0 1px rgba(59, 91, 219, 0.2), 0 8px 18px rgba(23, 32, 43, 0.1);
+}
+
+.portfolio-kicker {
+  color: #748094;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.portfolio-rail-profile h2::after { display: none !important; }
+
+.portfolio-location {
+  color: #586678;
+  font-size: 0.73rem;
+}
+
+.portfolio-status-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #22a06b;
+  box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.12);
+}
+
+.portfolio-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  color: #566274;
+  font-size: 0.84rem;
+  font-weight: 550;
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.portfolio-nav-link:hover,
+.portfolio-nav-link.is-active {
+  color: #304fc6;
+  background: #eef2ff;
+}
+
+.portfolio-nav-number {
+  color: #9aa5b4;
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-nav-link.is-active .portfolio-nav-number { color: #3b5bdb; }
+
+.portfolio-nav-active {
+  position: absolute;
+  left: -1.5rem;
+  width: 3px;
+  height: 1.35rem;
+  border-radius: 99px;
+  background: linear-gradient(#3b5bdb, #7857e8);
+}
+
+.portfolio-social-link {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgba(23, 32, 43, 0.12);
+  border-radius: 0.6rem;
+  color: #586678;
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.portfolio-social-link:hover {
+  color: #3b5bdb;
+  border-color: rgba(59, 91, 219, 0.35);
+  transform: translateY(-2px);
+}
+
+.portfolio-mobile-links .portfolio-nav-link {
+  position: relative;
+  min-height: 2.2rem;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+  font-size: 0.76rem;
+}
+
+.portfolio-mobile-active {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  left: 0.75rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b5bdb, #7857e8);
+}
+
+@media (min-width: 1280px) {
+  html { scroll-padding-top: 2rem; }
+  .portfolio-progress { left: 270px; }
+  .portfolio-nav { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+  .portfolio-content .hero-stage { padding-top: 3rem; }
+  .portfolio-content main > section:not(.hero-stage) { padding-block: 5rem; }
+}
+
+@media (max-width: 1279px) {
+  html { scroll-padding-top: 6.5rem; }
+  .portfolio-content main > section:not(.hero-stage) { padding-block: 4.25rem; }
+  .portfolio-content .hero-stage { min-height: auto; padding-bottom: 4rem; }
+}
+
+@media (max-width: 1279px) {
+  .portfolio-mobile-brand { padding-top: 0.9rem; }
+  .portfolio-mobile-links { scrollbar-width: none; }
+  .portfolio-mobile-links::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-nav-link,
+  .portfolio-social-link { transition: none; }
+  .portfolio-social-link:hover { transform: none; }
 }
 
 ::selection {
   background-color: rgba(6, 182, 212, 0.3);
   color: #ffffff;
+}
+
+.hero-motion-bg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f6f8fc;
+}
+
+.hero-motion-orb {
+  display: none;
+}
+
+.hero-motion-orb-one {
+  top: -28%;
+  left: -12%;
+  background: #0891b2;
+}
+
+.hero-motion-orb-two {
+  right: -12%;
+  bottom: -34%;
+  background: #4f46e5;
+  animation-delay: -9s;
+}
+
+.hero-motion-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(59, 91, 219, 0.16) 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(100deg, black, transparent 76%);
+  animation: portfolio-grid-pan 28s linear infinite;
+}
+
+@keyframes portfolio-grid-pan {
+  to { background-position: 48px 24px; }
+}
+
+.hero-portrait-halo {
+  position: absolute;
+  z-index: -1;
+  inset: 8% -8% -8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(59, 91, 219, 0.1), transparent 68%);
+  filter: blur(24px);
+}
+
+.hero-typing h2 {
+  color: #425466;
+  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.hero-typing h2 span:last-child {
+  background-color: #3b5bdb;
+}
+
+.hero-primary {
+  background-color: #3b5bdb !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.hero-primary:hover {
+  background-color: #2f46b6 !important;
+}
+
+.portfolio-light .hero-primary {
+  background-color: #3048bd !important;
+  color: #fff !important;
+}
+
+.portfolio-light a.hero-primary {
+  background-color: #3048bd !important;
+  color: #fff !important;
+}
+
+.portfolio-light .hero-primary:hover,
+.portfolio-light a.hero-primary:hover {
+  background-color: #23378f !important;
+}
+
+.hero-secondary {
+  background: #fff !important;
+  border-color: rgba(23, 32, 43, 0.2) !important;
+  color: #263342 !important;
+}
+
+.hero-secondary:hover {
+  background: #f8fafc !important;
+  border-color: rgba(23, 32, 43, 0.4) !important;
+}
+
+.hero-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 180ms ease;
+}
+
+.hero-social-link:hover {
+  color: #3b5bdb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-motion-grid { animation: none; }
+  .portfolio-light button,
+  .portfolio-light a[class*="inline-flex"][class*="rounded"] { transition: none; }
+  .portfolio-light button:hover:not(:disabled),
+  .portfolio-light a[class*="inline-flex"][class*="rounded"]:hover { transform: none; }
+}
+
+/* Subtle Technical Grid Background Pattern */
+.bg-grid-pattern {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Glass & Border Utilities */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e8edf5;
+}
+::-webkit-scrollbar-thumb {
+  background: #a8b3c4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b5bdb;
 }

@@ -1,4 +1,9 @@
-import { FaGithub, FaLinkedin, FaDownload, FaArrowRight } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaDownload,
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { motion, useReducedMotion } from "framer-motion";
 import { portfolioData } from "../../data/portfolioData";
@@ -8,154 +13,126 @@ import Container from "../ui/Container";
 import TypingText from "../ui/TypingText";
 
 const Hero = () => {
-  const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion();
 
-  const fadeIn = {
-    initial: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 },
+  const enter = (delay = 0) => ({
+    initial: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5, ease: "easeOut" },
-  };
+    transition: { duration: reduceMotion ? 0 : 0.65, delay, ease: [0.22, 1, 0.36, 1] },
+  });
 
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] flex items-center pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-slate-950"
+      className="hero-stage relative isolate flex min-h-[92svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-20"
     >
-      {/* Subtle Static Architectural Radial Glow */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 45% at 50% -10%, rgba(6, 182, 212, 0.12), transparent 70%)",
-        }}
-      />
+      <div className="hero-motion-bg" aria-hidden="true">
+        <span className="hero-motion-orb hero-motion-orb-one" />
+        <span className="hero-motion-orb hero-motion-orb-two" />
+        <span className="hero-motion-grid" />
+      </div>
 
       <Container>
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column (Content) */}
-          <motion.div
-            className="lg:col-span-7 flex flex-col items-start text-left"
-            initial={fadeIn.initial}
-            animate={fadeIn.animate}
-            transition={fadeIn.transition}
-          >
-            {/* Live Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>Available for SDE / Full Stack Roles (MCA 2027)</span>
-            </div>
+        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
+          <div className="max-w-2xl">
+            <motion.p {...enter(0.05)} className="font-mono text-sm text-[#697681]">
+              <span className="text-[#3b5bdb]">~/portfolio $</span> whoami
+            </motion.p>
 
-            {/* Greeting & Name */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-heading text-slate-50 tracking-tight mt-5 leading-tight">
+            <motion.p
+              {...enter(0.12)}
+              className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#3b5bdb] sm:text-sm"
+            >
+              Software developer
+            </motion.p>
+
+            <motion.h1
+              {...enter(0.18)}
+              className="portfolio-name mt-3 max-w-2xl text-4xl font-bold leading-[1.06] tracking-[-0.04em] sm:text-[2.8rem] md:text-[3.2rem] xl:text-[3.5rem]"
+            >
               Shiv Jyotsana Kaushal
-            </h1>
+            </motion.h1>
 
-            {/* Typing Role Cycler */}
-            <div className="mt-2 w-full">
+            <motion.div {...enter(0.25)} className="hero-typing mt-5 min-h-10">
               <TypingText />
-            </div>
+            </motion.div>
 
-            {/* Subtitle / Pitch */}
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mt-4">
-              {portfolioData.personal.subtitle}
-            </p>
+            <motion.p
+              {...enter(0.32)}
+              className="mt-5 max-w-xl text-base leading-7 text-[#59635e] sm:text-lg sm:leading-8"
+            >
+              I’m pursuing an MCA at SRM Institute of Science and Technology. I build full-stack
+              web applications and enjoy working through the details, from a clear interface to
+              the API and data behind it.
+            </motion.p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 mt-8">
+            <motion.div {...enter(0.4)} className="mt-8 flex flex-wrap gap-3">
               <Button
                 href={portfolioData.resume}
                 downloadName="Shiv_Jyotsana_Kaushal_Resume.pdf"
                 variant="primary"
                 size="md"
+                className="hero-primary"
               >
-                <FaDownload className="w-3.5 h-3.5" />
+                <FaDownload className="h-3.5 w-3.5" />
                 Download Resume
               </Button>
-
-              <Button href="#projects" variant="secondary" size="md">
-                View Projects
-                <FaArrowRight className="w-3.5 h-3.5" />
+              <Button href="#projects" variant="secondary" size="md" className="hero-secondary">
+                Explore Projects <FaArrowRight className="h-3.5 w-3.5" />
               </Button>
-            </div>
+            </motion.div>
 
-            {/* Social Links & Coding Handles */}
-            <div className="flex items-center gap-3 mt-8 pt-6 border-t border-slate-800/80 w-full max-w-md">
-              <span className="text-xs font-mono text-slate-500 uppercase tracking-wider mr-2">
-                Connect:
-              </span>
-
-              <a
-                href={portfolioData.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 flex items-center justify-center text-slate-300 hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <FaGithub className="w-4 h-4" />
+            <motion.div
+              {...enter(0.48)}
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[#59635e]"
+            >
+              <span className="font-medium text-[#26352e]">Find me</span>
+              <a className="hero-social-link" href={portfolioData.social.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <FaGithub /> <span>GitHub</span>
               </a>
-
-              <a
-                href={portfolioData.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 flex items-center justify-center text-slate-300 hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <FaLinkedin className="w-4 h-4" />
+              <a className="hero-social-link" href={portfolioData.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <FaLinkedin /> <span>LinkedIn</span>
               </a>
-
-              <a
-                href={portfolioData.social.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LeetCode Profile"
-                className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 flex items-center justify-center text-slate-300 hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <SiLeetcode className="w-4 h-4" />
+              <a className="hero-social-link" href={portfolioData.social.leetcode} target="_blank" rel="noreferrer" aria-label="LeetCode">
+                <SiLeetcode /> <span>LeetCode</span>
               </a>
-            </div>
-          </motion.div>
+            </motion.div>
 
-          {/* Right Column (Visual / Technical Showcase Card) */}
+            <motion.div
+              {...enter(0.55)}
+              className="mt-9 grid max-w-xl grid-cols-3 border-t border-[#26352e]/15 pt-5"
+            >
+              <div className="pr-3">
+                <p className="font-heading text-2xl font-bold text-[#17202b]">9.41<span className="text-[#3b5bdb]">/10</span></p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#77817b] sm:text-xs">Current CGPA</p>
+              </div>
+              <div className="border-l border-[#26352e]/15 px-4">
+                <p className="font-heading text-2xl font-bold text-[#17202b]">MERN</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#77817b] sm:text-xs">Full stack</p>
+              </div>
+              <div className="border-l border-[#26352e]/15 pl-4">
+                <p className="font-heading text-2xl font-bold text-[#17202b]">2027</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#77817b] sm:text-xs">MCA expected</p>
+              </div>
+            </motion.div>
+          </div>
+
           <motion.div
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            {...enter(0.22)}
+            className="relative mx-auto w-full max-w-[23rem] lg:mr-0"
           >
-            <div className="w-full max-w-sm sm:max-w-md bg-slate-900/60 rounded-2xl border border-slate-800 p-5 shadow-xl shadow-black/30">
-              {/* Profile Image Frame */}
-              <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
-                <img
-                  src={profile}
-                  alt="Shiv Jyotsana Kaushal"
-                  className="w-full h-full object-cover object-top"
-                  loading="eager"
-                />
-              </div>
-
-              {/* Verified Metrics Strip */}
-              <div className="grid grid-cols-2 gap-3 mt-4">
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
-                  <p className="text-xs font-mono text-slate-400">Current CGPA</p>
-                  <p className="text-xl font-bold font-heading text-cyan-400 mt-0.5">
-                    9.41 <span className="text-xs text-slate-500 font-normal">/ 10</span>
-                  </p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">MCA @ SRMIST</p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
-                  <p className="text-xs font-mono text-slate-400">Full Stack Intern</p>
-                  <p className="text-base font-bold font-heading text-slate-200 mt-0.5 truncate">
-                    Ardent Computech
-                  </p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">June – July 2023</p>
-                </div>
-              </div>
+            <div className="hero-portrait-halo" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-2xl border border-[#17202b]/10 bg-white p-2.5 shadow-[0_24px_70px_rgba(23,32,43,0.12)] sm:p-3">
+              <img
+                src={profile}
+                alt="Portrait of Shiv Jyotsana Kaushal"
+                fetchPriority="high"
+                className="hero-portrait block h-auto w-full rounded-[1.45rem] object-contain"
+              />
             </div>
+            <p className="mt-3 text-center text-xs font-medium tracking-wide text-[#697681]">
+              <span className="portfolio-name">Shiv Jyotsana Kaushal</span><span className="px-1.5 text-[#3b5bdb]">/</span> Full Stack Developer
+            </p>
           </motion.div>
         </div>
       </Container>

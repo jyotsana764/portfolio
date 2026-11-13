@@ -3,7 +3,7 @@ export const portfolioData = {
     name: "Shiv Jyotsana Kaushal",
     title: "Full Stack MERN Developer",
     subtitle:
-      "Master of Computer Applications student at SRM Institute of Science and Technology (Current CGPA: 10.0). Passionate about building reliable full-stack web applications, RESTful APIs, and solving algorithmic problems.",
+      "Master of Computer Applications student at SRM Institute of Science and Technology (Current CGPA: 9.41/10). Passionate about building reliable full-stack web applications, RESTful APIs, and solving algorithmic problems.",
     location: "Chennai, Tamil Nadu, India",
     email: "sjotsana0808@gmail.com",
     phone: "+91 8100261960",
@@ -16,5 +16,5 @@ export const portfolioData = {
     leetcode: "https://leetcode.com/u/jyotsanakasuhal_812/",
   },
 
-  resume: "/resume.pdf",
+  resume: "/Shiv_Jyotsana_Kaushal.pdf",
 };
