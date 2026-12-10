@@ -17,7 +17,7 @@ export default function Footer() {
               {portfolioData.personal.name}
             </h2>
             <p className="text-sm text-slate-400 mt-1">
-              Full Stack MERN Developer • MCA Student @ SRMIST (9.41 CGPA)
+              Full Stack MERN Developer • MCA Student @ SRMIST (9.44 CGPA)
             </p>
           </div>
 

@@ -120,7 +120,7 @@ const Hero = () => {
               className="mt-9 grid max-w-xl grid-cols-3 border-t border-[#26352e]/15 pt-5"
             >
               <div className="pr-3">
-                <p className="font-heading text-2xl font-bold text-[#17202b]">9.41<span className="text-[#3b5bdb]">/10</span></p>
+                <p className="font-heading text-2xl font-bold text-[#17202b]">9.44<span className="text-[#3b5bdb]">/10</span></p>
                 <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#77817b] sm:text-xs">Current CGPA</p>
               </div>
               <div className="border-l border-[#26352e]/15 px-4">

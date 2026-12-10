@@ -23,7 +23,7 @@ const bentoCards = [
     badge: "Academics",
     title: "Academic Background",
     description:
-      "Pursuing Master of Computer Applications (MCA) at SRMIST, Kattankulathur (Current CGPA: 9.41 / 10). Graduated with Bachelor of Computer Applications (BCA) from The Heritage Academy (7.99 YGPA).",
+      "Pursuing Master of Computer Applications (MCA) at SRMIST, Kattankulathur (Current CGPA: 9.44 / 10). Graduated with Bachelor of Computer Applications (BCA) from The Heritage Academy (7.99 YGPA).",
     direction: "right",
   },
   {
@@ -99,7 +99,7 @@ const About = () => {
               }}
             >
               {[
-                { label: "MCA CGPA", value: "9.41 / 10", sub: "SRMIST (2025–2027)" },
+                { label: "MCA CGPA", value: "9.44 / 10", sub: "SRMIST (2025–2027)" },
                 { label: "BCA YGPA", value: "7.99 / 10", sub: "Heritage Academy" },
                 { label: "Internship", value: "Ardent Computech", sub: "Full Stack Intern" },
               ].map((stat) => (

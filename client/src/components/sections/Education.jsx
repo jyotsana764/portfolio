@@ -23,7 +23,7 @@ const educationData = [
     location: "Chennai, Tamil Nadu",
     duration: "2025 – 2027",
     status: "Current",
-    metricValue: "9.41",
+    metricValue: "9.44",
     metricSuffix: "/ 10",
     metricLabel: "OVERALL CGPA",
     description:
