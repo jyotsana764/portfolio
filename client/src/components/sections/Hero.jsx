@@ -5,7 +5,7 @@ import {
   FaLinkedin,
 } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { portfolioData } from "../../data/portfolioData";
 import profile from "../../assets/images/profile.png";
 import Button from "../ui/Button";
@@ -14,12 +14,28 @@ import TypingText from "../ui/TypingText";
 
 const Hero = () => {
   const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateY = useSpring(useTransform(pointerX, [-1, 1], [-7, 7]), { stiffness: 150, damping: 22 });
+  const rotateX = useSpring(useTransform(pointerY, [-1, 1], [6, -6]), { stiffness: 150, damping: 22 });
 
   const enter = (delay = 0) => ({
     initial: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: reduceMotion ? 0 : 0.65, delay, ease: [0.22, 1, 0.36, 1] },
   });
+
+  const handlePortraitPointerMove = (event) => {
+    if (reduceMotion || event.pointerType === "touch") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - bounds.left) / bounds.width) * 2 - 1);
+    pointerY.set(((event.clientY - bounds.top) / bounds.height) * 2 - 1);
+  };
+
+  const resetPortraitTilt = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   return (
     <section
@@ -30,6 +46,7 @@ const Hero = () => {
         <span className="hero-motion-orb hero-motion-orb-one" />
         <span className="hero-motion-orb hero-motion-orb-two" />
         <span className="hero-motion-grid" />
+        <span className="hero-depth-floor" />
       </div>
 
       <Container>
@@ -119,10 +136,13 @@ const Hero = () => {
 
           <motion.div
             {...enter(0.22)}
-            className="relative mx-auto w-full max-w-[23rem] lg:mr-0"
+            className="hero-portrait-scene relative mx-auto w-full max-w-[22rem] lg:mr-0"
+            style={{ rotateX, rotateY, transformPerspective: 1100, transformStyle: "preserve-3d" }}
+            onPointerMove={handlePortraitPointerMove}
+            onPointerLeave={resetPortraitTilt}
           >
             <div className="hero-portrait-halo" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-2xl border border-[#17202b]/10 bg-white p-2.5 shadow-[0_24px_70px_rgba(23,32,43,0.12)] sm:p-3">
+            <div className="hero-portrait-card relative overflow-hidden rounded-2xl border border-[#17202b]/10 bg-white p-2.5 shadow-[0_24px_70px_rgba(23,32,43,0.12)] sm:p-3">
               <img
                 src={profile}
                 alt="Portrait of Shiv Jyotsana Kaushal"
@@ -130,6 +150,7 @@ const Hero = () => {
                 className="hero-portrait block h-auto w-full rounded-[1.45rem] object-contain"
               />
             </div>
+            <span className="hero-depth-tag" aria-hidden="true">MERN <span>·</span> MCA</span>
             <p className="mt-3 text-center text-xs font-medium tracking-wide text-[#697681]">
               <span className="portfolio-name">Shiv Jyotsana Kaushal</span><span className="px-1.5 text-[#3b5bdb]">/</span> Full Stack Developer
             </p>

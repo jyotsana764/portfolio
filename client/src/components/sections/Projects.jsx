@@ -23,14 +23,22 @@ const Projects = () => {
               key={project.title}
               initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={shouldReduceMotion ? undefined : {
+                y: -7,
+                rotateX: 1.5,
+                rotateY: index % 2 === 0 ? -1.5 : 1.5,
+                scale: 1.006,
+                transition: { duration: 0.22, ease: "easeOut" },
+              }}
+              style={{ transformPerspective: 1200, transformStyle: "preserve-3d" }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: index * 0.12, ease: "easeOut" }}
-              className="rounded-3xl bg-slate-900/60 border border-slate-800/90 p-6 sm:p-9 hover:border-cyan-500/40 hover:bg-slate-900/90 transition-all duration-300 shadow-xl shadow-black/40 group relative overflow-hidden"
+              className="project-3d-card rounded-3xl bg-slate-900/60 border border-slate-800/90 p-6 sm:p-9 hover:border-cyan-500/40 hover:bg-slate-900/90 transition-all duration-300 shadow-xl shadow-black/40 group relative overflow-hidden"
             >
               {/* Subtle Ambient Card Gradient */}
               <div className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl group-hover:bg-cyan-500/10 transition-all duration-500" />
 
-              <div className="grid lg:grid-cols-12 gap-8 items-start relative z-10">
+              <div className="project-3d-content grid lg:grid-cols-12 gap-8 items-start relative z-10">
                 {/* Left Column: Index & Meta (4 cols) */}
                 <div className="lg:col-span-4 flex flex-col justify-between h-full border-b lg:border-b-0 lg:border-r border-slate-800/80 pb-6 lg:pb-0 lg:pr-8">
                   <div>

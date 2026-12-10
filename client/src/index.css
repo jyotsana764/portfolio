@@ -383,8 +383,72 @@ body {
   animation: portfolio-grid-pan 28s linear infinite;
 }
 
+.hero-depth-floor {
+  position: absolute;
+  left: 19%;
+  bottom: -38%;
+  width: 82%;
+  height: 78%;
+  transform: perspective(780px) rotateX(62deg) rotateZ(-7deg);
+  transform-origin: center top;
+  background-image:
+    linear-gradient(rgba(59, 91, 219, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 91, 219, 0.13) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 75%);
+  animation: hero-floor-drift 18s linear infinite;
+}
+
 @keyframes portfolio-grid-pan {
   to { background-position: 48px 24px; }
+}
+
+@keyframes hero-floor-drift {
+  to { background-position: 42px 42px; }
+}
+
+.hero-portrait-scene {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-portrait-card {
+  transform-style: preserve-3d;
+  box-shadow: 0 30px 60px rgba(29, 42, 84, 0.16), 0 8px 18px rgba(23, 32, 43, 0.08);
+}
+
+.hero-portrait {
+  transform: translateZ(18px);
+  backface-visibility: hidden;
+}
+
+.hero-depth-tag {
+  position: absolute;
+  z-index: 2;
+  right: -0.75rem;
+  bottom: 12%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(59, 91, 219, 0.16);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #273d9c;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  box-shadow: 0 12px 28px rgba(23, 32, 43, 0.12);
+  transform: translateZ(48px) rotateY(-5deg);
+  pointer-events: none;
+}
+
+.hero-depth-tag span { color: #8795d0; }
+
+.project-3d-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-3d-content {
+  transform: translateZ(16px);
 }
 
 .hero-portrait-halo {
@@ -456,7 +520,12 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-motion-grid { animation: none; }
+  .hero-motion-grid,
+  .hero-depth-floor { animation: none; }
+  .hero-portrait-scene,
+  .hero-portrait,
+  .project-3d-card,
+  .project-3d-content { transform: none !important; }
   .portfolio-light button,
   .portfolio-light a[class*="inline-flex"][class*="rounded"] { transition: none; }
   .portfolio-light button:hover:not(:disabled),
