@@ -61,4 +61,28 @@ export const projects = [
     github: "https://github.com/jyotsana764/COFIA",
     demo: "https://cofia-ochre.vercel.app/",
   },
+  {
+    id: "03",
+    title: "Parcel Porter",
+    subtitle: "Mobile-Friendly Warehouse Puzzle Game",
+    category: "Game Development",
+    status: "Completed Project",
+    ongoing: false,
+    problem:
+      "Warehouse puzzles need clear rules and controls that work equally well on desktop and mobile screens.",
+    solution:
+      "A lightweight browser game with seven progressively challenging levels, daily play, and responsive controls.",
+    description:
+      "Parcel Porter is a warehouse puzzle game where players push every parcel onto a red pad without pulling. It includes seven levels, a daily challenge, saved progress, keyboard controls, and touch controls for mobile.",
+    keyFeatures: [
+      "Seven progressively challenging warehouse puzzles",
+      "Daily challenge with saved completion",
+      "Undo and restart controls",
+      "Responsive keyboard and mobile touch controls",
+    ],
+    technologies: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/jyotsana764/parcel-porter",
+    demo: "https://jyotsana764.github.io/parcel-porter/",
+  },
 ];
+
