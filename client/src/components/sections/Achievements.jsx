@@ -16,23 +16,21 @@ const achievements = [
     icon: FaTrophy,
     title: "Women Who Master Hackathon",
     organizer: "Logitech",
-    date: "July 2024",
+    date: "July 2026",
     badge: "Hackathon",
     description:
       "Participated in the Women Who Master Hackathon organized by Logitech, focusing on impactful technology solutions, team collaboration, and rapid software prototyping.",
-    certificate: null,
-    certificateUnavailable: true,
+    certificate: "/certificates/Logitech_Women_Who_Master_Certificate.png",
   },
   {
     icon: FaMedal,
     title: "Adobe University Hackathon",
     organizer: "Adobe & Unstop",
-    date: "August 2024",
+    date: "August 2026",
     badge: "Hackathon",
     description:
       "Participated in the Adobe University Hackathon conducted in collaboration with Unstop, solving competitive software engineering and digital interface challenges.",
-    certificate: null,
-    certificateUnavailable: true,
+    certificate: "/certificates/Adobe_University_Hackathon_Certificate.png",
   },
   {
     icon: FaAward,
@@ -47,13 +45,22 @@ const achievements = [
   {
     icon: FaCode,
     title: "MERN Full Stack Development Virtual Internship",
-    organizer: "EduSkills Academy",
-    date: "June – August 2024",
+    organizer: "AICTE & EduSkills Academy",
+    date: "June – August 2026",
     badge: "Verified Certificate",
     description:
       "Successfully completed an 8-week virtual internship program focused on MERN Full Stack Development with project-based deliverables.",
-    certificate: null,
-    certificateUnavailable: true,
+    certificate: "/certificates/MERN_Virtual_Internship_Certificate.png",
+  },
+  {
+    icon: FaCode,
+    title: "AlgoVerse: The DSA Challenge",
+    organizer: "TechVerse Solutions",
+    date: "2026",
+    badge: "Coding Challenge",
+    description:
+      "Participated in the AlgoVerse DSA Challenge organized by TechVerse Solutions.",
+    certificate: "/certificates/AlgoVerse_DSA_Challenge_Certificate.png",
   },
   {
     icon: FaBriefcase,
@@ -148,14 +155,9 @@ const Achievements = () => {
                       size="sm"
                     >
                       <FaExternalLinkAlt className="w-3 h-3" />
-                      View Certificate (PDF)
+                      View Certificate
                     </Button>
                   </div>
-                )}
-                {item.certificateUnavailable && (
-                  <p className="mt-6 pt-5 border-t border-slate-800/80 text-xs text-slate-500">
-                    Certificate file not uploaded
-                  </p>
                 )}
               </motion.div>
             );
