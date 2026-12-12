@@ -36,7 +36,7 @@ const achievements = [
     icon: FaAward,
     title: "International Level Hackathon 360° – 3.0",
     organizer: "Hackathon 360",
-    date: "January 2024",
+    date: "February 2026",
     badge: "Verified Certificate",
     description:
       "Demonstrated problem-solving, collaborative teamwork, and full-stack software development under time-constrained hackathon sprint conditions.",
