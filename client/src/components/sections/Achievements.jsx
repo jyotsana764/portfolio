@@ -20,7 +20,8 @@ const achievements = [
     badge: "Hackathon",
     description:
       "Participated in the Women Who Master Hackathon organized by Logitech, focusing on impactful technology solutions, team collaboration, and rapid software prototyping.",
-    certificate: "/certificates/Logitech_Hackathon_Certificate.pdf",
+    certificate: null,
+    certificateUnavailable: true,
   },
   {
     icon: FaMedal,
@@ -30,7 +31,8 @@ const achievements = [
     badge: "Hackathon",
     description:
       "Participated in the Adobe University Hackathon conducted in collaboration with Unstop, solving competitive software engineering and digital interface challenges.",
-    certificate: "/certificates/Adobe_Hackathon_Certificate.pdf",
+    certificate: null,
+    certificateUnavailable: true,
   },
   {
     icon: FaAward,
@@ -40,7 +42,7 @@ const achievements = [
     badge: "Verified Certificate",
     description:
       "Demonstrated problem-solving, collaborative teamwork, and full-stack software development under time-constrained hackathon sprint conditions.",
-    certificate: "/certificates/International_Hackathon_Certificate.pdf",
+    certificate: "/Hackathon_Certificate.pdf",
   },
   {
     icon: FaCode,
@@ -50,7 +52,8 @@ const achievements = [
     badge: "Verified Certificate",
     description:
       "Successfully completed an 8-week virtual internship program focused on MERN Full Stack Development with project-based deliverables.",
-    certificate: "/certificates/MERN_Internship_Certificate.pdf",
+    certificate: null,
+    certificateUnavailable: true,
   },
   {
     icon: FaBriefcase,
@@ -149,6 +152,11 @@ const Achievements = () => {
                     </Button>
                   </div>
                 )}
+                {item.certificateUnavailable && (
+                  <p className="mt-6 pt-5 border-t border-slate-800/80 text-xs text-slate-500">
+                    Certificate file not uploaded
+                  </p>
+                )}
               </motion.div>
             );
           })}
@@ -159,3 +167,4 @@ const Achievements = () => {
 };
 
 export default Achievements;
+
