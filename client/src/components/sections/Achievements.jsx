@@ -5,7 +5,6 @@ import {
   FaExternalLinkAlt,
   FaMedal,
   FaCode,
-  FaBriefcase,
 } from "react-icons/fa";
 import Container from "../ui/Container";
 import SectionTitle from "../ui/SectionTitle";
@@ -61,17 +60,6 @@ const achievements = [
     description:
       "Participated in the AlgoVerse DSA Challenge organized by TechVerse Solutions.",
     certificate: "/certificates/AlgoVerse_DSA_Challenge_Certificate.png",
-  },
-  {
-    icon: FaBriefcase,
-    title: "Flipkart SCOA Data Entry Operator Training",
-    organizer: "Flipkart",
-    date: "September 2025",
-    badge: "Training Program",
-    description:
-      "Successfully completed the Flipkart SCOA Data Entry Operator Training Program.",
-    certificate: "/Flipkart_SCOA_Certificate.pdf",
-    accent: "violet",
   },
 ];
 
